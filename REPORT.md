@@ -2,6 +2,9 @@
 
 **Razmik Avagyan** · Natural Language Processing · Bonus homework report
 
+Code: https://github.com/RazmikAvagyan/agentic-teaching-bot  
+Demo video: https://github.com/RazmikAvagyan/agentic-teaching-bot/blob/main/demo/demo_video.mp4
+
 ## 1. The idea
 
 The goal of this homework was a Telegram bot that helps a lecturer get ready for a class. You send it your lecture

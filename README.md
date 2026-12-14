@@ -7,6 +7,11 @@ then, only after pressing a button, receives the package by email.
 Everything runs locally: the language model is a small Qwen3 model served by
 llama.cpp on the CPU, so no slide content is sent to a cloud LLM.
 
+## Demo
+
+- Demo video: [demo/demo_video.mp4](https://github.com/RazmikAvagyan/agentic-teaching-bot/blob/main/demo/demo_video.mp4)
+- Report: [REPORT.pdf](REPORT.pdf)
+
 ## What the package contains
 
 - **Summary** of the lecture (5-8 sentences)
