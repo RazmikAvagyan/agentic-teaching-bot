@@ -7,29 +7,30 @@ Hardware:
   RAM:   16 GB
   OS:    macOS 14.6.1 (x86_64)
 
-Backend: llama.cpp llama-server, Qwen3-4B-Instruct-2507 Q4_K_M GGUF, ctx 8192, -t 4
+Backend: llama.cpp llama-server, Qwen3-4B-Instruct-2507 Q4_K_M GGUF, ctx 8192, -t 6
   LLM endpoint: http://localhost:8080/v1
   Served model: unsloth/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M
-  Speed test (1 request, 93 output tokens, 13.2 s wall):
-    prompt processing: not measured (only 1 new prompt tokens)
-    generation:        7.0 tok/s (93 tokens)
+  Speed test (1 request, 97 output tokens, 14.0 s wall):
+    prompt processing: not measured (only 20 new prompt tokens)
+    generation:        7.2 tok/s (97 tokens)
 
 Per-step time in seconds (* avg over complete runs only):
-step           run_001   run_002   run_003      avg*
-----------------------------------------------------
-load               0.1       0.1       0.1       0.1
-summary          100.2      59.2      65.8      62.5
-concepts         134.4     127.0     122.5     124.7
-plan             346.4     240.7     281.7     261.2
-research             -      49.8      57.7      53.8
-revise               -      85.7      98.8      92.2
-render               -       0.0       0.0       0.0
-email_draft          -       4.3       4.2       4.2
-----------------------------------------------------
-TOTAL            581.2     566.8     630.8     598.8
-TOTAL (min)        9.7       9.4      10.5      10.0
+step           run_001   run_002   run_003   run_004      avg*
+--------------------------------------------------------------
+load               0.1       0.1       0.1       0.2       0.1
+summary          100.2      59.2      65.8         -      62.5
+concepts         134.4     127.0     122.5         -     124.7
+plan             346.4     240.7     281.7         -     261.2
+research             -      49.8      57.7         -      53.8
+revise               -      85.7      98.8         -      92.2
+render               -       0.0       0.0         -       0.0
+email_draft          -       4.3       4.2         -       4.2
+--------------------------------------------------------------
+TOTAL            581.2     566.8     630.8       0.2     598.8
+TOTAL (min)        9.7       9.4      10.5       0.0      10.0
 
 Runs:
   run_001: started 2026-12-13T14:21:00, chat cli, 60 min lesson, English; partial (4/8 steps); LLM + web steps 581 s (100.0% of total; load+render 0.1 s)
   run_002: started 2026-12-13T14:36:26, chat cli, 60 min lesson, English; complete; LLM + web steps 567 s (100.0% of total; load+render 0.1 s)
   run_003: started 2026-12-13T22:29:19, chat 2023904397, 75 min lesson, English; complete; LLM + web steps 631 s (100.0% of total; load+render 0.1 s); bot events: bot_run_started, bot_preview_sent, bot_email
+  run_004: started 2026-12-14T15:03:42, chat 2023904397, 75 min lesson, English; partial (1/8 steps); LLM + web steps 0 s (0.0% of total; load+render 0.2 s); bot events: bot_run_started
