@@ -147,7 +147,7 @@ Scanned PDFs and broken files are covered by pytest. The allowlist was only test
 real second Telegram account.
 
 **Speed.** On my laptop (about 7 tokens per second) a full package takes about **10 minutes**: 9.4 minutes
-for a 60-minute class (run 1) and 10.5 minutes for a 75-minute class (run 2). Almost all of that is the model. The plan step alone takes
+for a 60-minute class and 10.5 minutes for a 75-minute class. Almost all of that is the model. The plan step alone takes
 about 4.5 minutes, then the concept map (2 min), the review (1.5 min), the summary (1 min) and the research (1 min).
 Reading the slides, building the package and drafting the email take only a few seconds together.
 
