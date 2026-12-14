@@ -1,0 +1,8 @@
+python-telegram-bot==22.8
+httpx==0.28.1
+python-dotenv==1.2.4
+pymupdf==1.28.2
+python-pptx==1.0.2
+rank-bm25==0.2.2
+ddgs==9.16.1
+pytest==9.2.0

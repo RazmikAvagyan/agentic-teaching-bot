@@ -1,0 +1,32 @@
+Grounding check: examples/sample_output.md vs data/Lecture09_RAG.pdf (66 slides with text)
+
+10 lowest-overlap cited sentences:
+overlap  section                slides         sentence
+   0.08  Concept map            51,52          Parameter Efficiency in RAG Systems   - Systems like RETRO and RETRO++ achieve h
+   0.17  Timed lesson plan      18,19          Sparse vs Dense Retrieval Show how TF-IDF fails to recognize semantic similarity
+   0.23  Concept map            58,59          Multimodal RAG (e.g., RA-CM3)   - Extends RAG to handle images and text jointly,
+   0.25  Timed lesson plan      59             RA-CM3 retrieves multimodal content to augment language model outputs
+   0.27  Concept map            39,40          Retrieval-Augmented Generation Training Objectives   - Defines how the model lea
+   0.29  Concept map            61,62,63       Long Context in RAG    - Allows retrieval of longer contextual information, enab
+   0.29  Timed lesson plan      6              A trained model cannot easily update its knowledge without retraining
+   0.30  Summary                2              This lecture introduces Retrieval Augmented Generation (RAG) as a method to enha
+   0.32  Recap                  6,11,48,51,61, Summarize the key concepts: RAG addresses knowledge limitations in LLMs by retri
+   0.33  Timed lesson plan      58,59          Multimodal RAG and Future Directions Introduce RA-CM3 and its role in extending 
+
+Summary
+  cited sentences:            30
+  overlap >= 0.3:             23/30 = 76.7%
+  average overlap:            0.43
+  median overlap:             0.40
+    Summary                    n=8   avg=0.50
+    Learning objectives        n=5   avg=0.47
+    Concept map                n=8   avg=0.34
+    Timed lesson plan          n=8   avg=0.43
+    Recap                      n=1   avg=0.32
+  citations of missing slides: none
+  [Web K] claims:             4
+  URLs re-verified now:       4/4 return HTTP < 400
+    [Web 1] OK   https://andreinita.co/learning/rag-fundamentals/11-hybrid-rag-combining-dense-and-sparse-search/
+    [Web 2] OK   https://www.wickedsmartdata.com/articles/implementing-hybrid-search-for-rag-combining-dense-and-sparse-retrieval
+    [Web 3] OK   https://analyticsmadesimple.com/tutorials/embedding-models-for-rag-dense-sparse-hybrid/
+    [Web 4] OK   https://en.wikipedia.org/wiki/Retrieval-augmented_generation
