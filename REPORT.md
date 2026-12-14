@@ -10,7 +10,7 @@ objectives, a concept map with prerequisites, a timed plan with an exercise and 
 resources with working links, and some revision notes. At the end it shows a preview and emails the package to you,
 but only if you press the "Send email" button. Everything runs on my own laptop with a local language model.
 
-Here is how my real test run (`run_003`) went. I typed `/start`, sent `Lecture09_RAG.pdf`, and the bot replied
+Here is how a real test run went. I typed `/start`, sent `Lecture09_RAG.pdf`, and the bot replied
 "Got 66 slides". Then it asked me, one question at a time, how long the class is, who the students are, which
 language I want (English, Armenian or both, as buttons) and where to send the email. While it was working, it kept
 editing one message like "⏳ 4/8 Planning the lesson... (elapsed 4m 10s)" so I could see it was still alive. After about
@@ -70,8 +70,8 @@ I used **Qwen3-4B-Instruct-2507** in GGUF format (Q4_K_M), served by llama.cpp's
 
 `llama-server -hf unsloth/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M -c 8192 --port 8080 -t 6 -np 1`
 
-The main reason is my hardware. My laptop is an Intel i7-9750H with 16 GB of RAM and no usable GPU, so I needed a
-small model. A 4B model in 4-bit fits easily and generates about 7 tokens per second. Qwen3 also supports Armenian,
+The main reason is my hardware. My laptop has an Intel CPU and no GPU, so I needed a small
+model. A 4B model in 4-bit fits easily and generates about 7 tokens per second. Qwen3 also supports Armenian,
 which I needed for the Armenian and bilingual options. I picked the "Instruct" version on purpose, because the
 thinking version writes long hidden reasoning before every answer, which would make each run several times slower on
 a CPU. In my two full runs, every JSON answer from the model was usable.
@@ -96,7 +96,7 @@ the instructions and the answer. So instead of the full text, the model gets a s
 the overview at the start of every prompt so llama.cpp can reuse its cache between steps.
 
 Finally, I don't trust the model with things Python can do better. Python makes the minutes add up to the class
-length (in `run_003` the model's plan added up to 64 minutes instead of 75), always keeps 3 to 5 minutes for the
+length (in one run the model's plan added up to 64 minutes instead of 75), always keeps 3 to 5 minutes for the
 recap, removes slide numbers that don't exist, and drops examples that just repeat the activity. For web resources,
 the model only chooses results by their number, so every link is copied from a real search result and can't be made
 up. I also allow only one link per website.
@@ -111,12 +111,12 @@ carries the id of its run and disappears after one press, so an old preview or a
 ## 7. Evaluation
 
 **Full run.** I tested the whole flow in Telegram with `Lecture09_RAG.pdf` (66 slides), a 75-minute class for
-"3rd-year CS students" in English. The run started at 22:29, the preview came at 22:39, and the email was sent at
-22:45, right after I pressed the button. All five checks passed: the minutes added up to 75, there was an exercise,
+"3rd-year CS students" in English. The run took about 10 minutes, and the email was sent only
+after I pressed the button. All five checks passed: the minutes added up to 75, there was an exercise,
 5 objectives, slide citations in every section, and 4 web resources. The email arrived in Gmail with the package
-attached, and the package itself is in `examples/sample_output.md`. On 14 December I also tried
+attached, and the package itself is in `examples/sample_output.md`. I also tried
 `/research retrieval augmented generation`, which returned 5 working links from 5 different sites (Wikipedia, AWS,
-GeeksforGeeks, IBM and Microsoft Learn), and `/status`, which showed the step times of `run_003`.
+GeeksforGeeks, IBM and Microsoft Learn), and `/status`, which showed the step times of that run.
 
 **Grounding.** To check whether the package really comes from the slides, I wrote a small script
 (`eval/grounding_check.py`). For each sentence with a `[Slide N]` tag, it measures how many of its important words
@@ -141,13 +141,13 @@ under a second without internet. All of them pass. I also tried the most importa
 | Sent a 25.8 MB PDF | "The file is too large (max 20 MB)." |
 | Typed `abc` as the email | "That does not look like an email address. Please try again." Nothing was sent. |
 | Stopped llama-server, then started a run | "The local language model failed: Cannot connect to the LLM server ... use /plan to try again." |
-| Web search failing | In `run_003`, two of the three search engines were blocked, and the run simply continued with the third. The pytest version checks that the package says "No verified web resources found". |
+| Web search failing | In my Telegram run, two of the three search engines were blocked, and the run simply continued with the third. The pytest version checks that the package says "No verified web resources found". |
 
 Scanned PDFs and broken files are covered by pytest. The allowlist was only tested with a small script, not with a
 real second Telegram account.
 
-**Speed.** On my laptop (6 threads, about 7 tokens per second) a full package takes about **10 minutes**: 9.4 minutes
-for a 60-minute class and 10.5 minutes for the 75-minute one. Almost all of that is the model. The plan step alone takes
+**Speed.** On my laptop (about 7 tokens per second) a full package takes about **10 minutes**: 9.4 minutes
+for a 60-minute class (run 1) and 10.5 minutes for a 75-minute class (run 2). Almost all of that is the model. The plan step alone takes
 about 4.5 minutes, then the concept map (2 min), the review (1.5 min), the summary (1 min) and the research (1 min).
 Reading the slides, building the package and drafting the email take only a few seconds together.
 
